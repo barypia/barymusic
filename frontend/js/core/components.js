@@ -448,11 +448,9 @@ document.querySelectorAll('.accordion-header').forEach(header => {
                     const closedViews = views.filter(v => !v.classList.contains('open'));
 
                     if (openViews.length > 0) {
-                        // Dostępna przestrzeń = cała kolumna minus przyciski na górze
+                        // Dostępna przestrzeń = cała kolumna
                         const colRect = rightCol.getBoundingClientRect();
-                        const buttons = rightCol.querySelector('#rightColumnButtons');
                         let usedHeight = 0;
-                        if (buttons) usedHeight += buttons.getBoundingClientRect().height;
 
                         // Odejmij zamknięte accordiony (mierzone jako całość)
                         closedViews.forEach(v => {

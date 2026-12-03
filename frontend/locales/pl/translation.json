@@ -447,6 +447,8 @@
   "panels": {
     "audio_title": "Audio",
     "info_title": "Informacje o utworze",
+    "toggle_left_sidebar_visibility": "Przełącz widoczność lewego panelu",
+    "toggle_right_sidebar_visibility": "Przełącz widoczność prawego panelu",
     "lyrics_title": "Tekst",
     "queue_title": "Kolejka",
     "setlists_title": "Setlisty",

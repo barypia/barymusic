@@ -446,6 +446,10 @@
   "panels": {
     "audio_title": "Audio",
     "info_title": "Song info",
+    "hide_left_sidebar": "Hide left panel",
+    "show_left_sidebar": "Show left panel",
+    "hide_right_sidebar": "Hide right panel",
+    "show_right_sidebar": "Show right panel",
     "lyrics_title": "Lyrics",
     "queue_title": "Queue",
     "setlists_title": "Setlists",

@@ -1278,10 +1278,7 @@ body.modal-active {
 	background: #2a2a2a;
 	border-left: 1px solid rgba(255,255,255,0.05);
 	white-space: nowrap;
-}
-
-#rightColumn.closed:hover {
-	width: 59px !important;
+	padding-top: 0.75rem;
 }
 
 .view-selector {

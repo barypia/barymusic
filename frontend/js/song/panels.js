@@ -20,6 +20,7 @@ function savePanelLayout() {
 }
 
 const columnLayout = loadColumnLayout();
+let rightColumnCloseTimer;
 
 function renderAllPanels() {
     for (const viewName of viewsList) {
@@ -27,11 +28,30 @@ function renderAllPanels() {
     }
 }
 
+function toggleLeftColumn() {
+    const leftColumn = document.getElementById('leftColumn');
+    if (!leftColumn) return;
+
+    if (Boolean(columnLayout['left-closed'])) {
+        leftColumn.style.width = `${columnLayout.left}px`;
+        leftColumn.classList.remove('closed');
+        columnLayout["left-closed"] = false;
+        savePanelLayout();
+    } else {
+        leftColumn.style.width = '0px';
+        columnLayout["left-closed"] = true;
+        savePanelLayout();
+        setTimeout(() => {
+            leftColumn.classList.add('closed');
+        }, 250);
+    }
+}
+
 function toggleRightColumn() {
     const rightColumn = document.getElementById('rightColumn');
-    const isClosed = rightColumn.classList.contains('closed');
+    if (!rightColumn) return;
 
-    if (isClosed) {
+    if (Boolean(columnLayout['right-closed'])) {
         rightColumn.style.width = `${columnLayout.right}px`;
         rightColumn.classList.remove('closed');
         columnLayout["right-closed"] = false;
@@ -40,7 +60,7 @@ function toggleRightColumn() {
         setElementDisplay('#mainContainer-tab-audio', true);
         setElementDisplay('#mainContainer-tab-songInfo', true);
     } else {
-        rightColumn.style.width = '10px';
+        rightColumn.style.width = '0px';
         columnLayout["right-closed"] = true;
         savePanelLayout();
         setTimeout(() => {
@@ -53,10 +73,20 @@ function toggleRightColumn() {
 }
 
 function applyInitialColumnLayout() {
+    const leftColumn = document.getElementById('leftColumn');
+    if (!leftColumn) return;
     const rightColumn = document.getElementById('rightColumn');
     if (!rightColumn) return;
 
-    if (columnLayout["right-closed"]) {
+    if (Boolean(columnLayout['left-closed'])) {
+        leftColumn.style.width = '10px';
+        leftColumn.classList.add('closed');
+    } else {
+        leftColumn.style.width = `${columnLayout.left}px`;
+        leftColumn.classList.remove('closed');
+    }
+
+    if (Boolean(columnLayout['right-closed'])) {
         rightColumn.style.width = '10px';
         rightColumn.classList.add('closed');
         setElementDisplay('#mainContainer-tab-socket', false);
