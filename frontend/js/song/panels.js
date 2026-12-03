@@ -28,6 +28,39 @@ function renderAllPanels() {
     }
 }
 
+function updateDoubleViewControlIcons() {
+	const controller = document.getElementById('doubleViewController');
+	if (!controller) return;
+
+	const isStacked = controller.classList.contains('flex-col');
+	const icons = {
+		toggleDoubleViewLayoutButton: isStacked ? 'columns-2' : 'rows-2',
+		swapDoubleViewOrderButton: isStacked ? 'arrow-up-down' : 'arrow-left-right'
+	};
+
+	for (const [buttonId, iconName] of Object.entries(icons)) {
+		const button = document.getElementById(buttonId);
+		if (!button || button.dataset.icon === iconName) continue;
+
+		button.innerHTML = `<i data-lucide="${iconName}"></i>`;
+		button.dataset.icon = iconName;
+		if (window.lucide) lucide.createIcons({ nodes: [button] });
+	}
+}
+
+function toggleDoubleViewLayout() {
+	const controller = document.getElementById('doubleViewController');
+	if (!controller) return;
+
+	controller.classList.toggle('flex-col');
+	updateDoubleViewControlIcons();
+}
+
+function toggleDoubleViewOrder() {
+	const sheets = document.getElementById('mainContainer-tab-sheets');
+	if (sheets) sheets.classList.toggle('order-changed');
+}
+
 function toggleLeftColumn() {
     const leftColumn = document.getElementById('leftColumn');
     if (!leftColumn) return;
@@ -99,6 +132,8 @@ function applyInitialColumnLayout() {
         setElementDisplay('#mainContainer-tab-audio', true);
         setElementDisplay('#mainContainer-tab-songInfo', true);
     }
+
+	updateDoubleViewControlIcons();
 }
 
 window.addEventListener('i18nReady', () => {
