@@ -15,6 +15,7 @@
 		layout: {
 			left: 280,
 			right: 280,
+			'left-closed': false,
 			'right-closed': false,
 		},
 		display: {

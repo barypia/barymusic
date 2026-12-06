@@ -108,19 +108,20 @@ function toggleRightColumn() {
 function applyInitialColumnLayout() {
     const leftColumn = document.getElementById('leftColumn');
     if (!leftColumn) return;
-    const rightColumn = document.getElementById('rightColumn');
-    if (!rightColumn) return;
 
     if (Boolean(columnLayout['left-closed'])) {
-        leftColumn.style.width = '10px';
+        leftColumn.style.width = '0px';
         leftColumn.classList.add('closed');
     } else {
         leftColumn.style.width = `${columnLayout.left}px`;
         leftColumn.classList.remove('closed');
     }
 
+    const rightColumn = document.getElementById('rightColumn');
+    if (!rightColumn) return;
+
     if (Boolean(columnLayout['right-closed'])) {
-        rightColumn.style.width = '10px';
+        rightColumn.style.width = '0px';
         rightColumn.classList.add('closed');
         setElementDisplay('#mainContainer-tab-socket', false);
         setElementDisplay('#mainContainer-tab-audio', false);
