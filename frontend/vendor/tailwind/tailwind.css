@@ -2517,12 +2517,15 @@ body.modal-active {
 }
 .sheet-floating-controls [data-action="zoom-reset"] {
   max-width: 0;
+  min-width: 0;
   padding-inline: 0;
   margin-right: -3px;
   border-width: 0;
   opacity: 0;
   overflow: hidden;
   pointer-events: none;
+  flex-shrink: 0;
+  justify-content: flex-end;
   transition: max-width 0.2s ease,	padding 0.2s ease,	margin 0.2s ease,	border-width 0.2s ease,	opacity 0.15s ease;
 }
 .sheet-floating-controls.has-zoom-reset [data-action="zoom-reset"] {
