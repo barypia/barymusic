@@ -143,9 +143,14 @@ window.addEventListener('i18nReady', () => {
 
 function setDoubleViewSettingsVisible(visible) {
 	const settings = document.getElementById('doubleViewSettings');
+	if (!settings) return;
 
-	settings.classList.toggle('hidden', !visible);
+	settings.classList.toggle('is-visible', visible);
 	settings.setAttribute('aria-hidden', String(!visible));
+	settings.querySelectorAll('button').forEach((button) => {
+		button.disabled = !visible;
+		button.setAttribute('aria-hidden', String(!visible));
+	});
 }
 
 function switchModalTabDoubleView(prefix, btn) {
