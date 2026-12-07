@@ -509,38 +509,38 @@
 		<div class="column flex flex-col flex-1" id="centerColumn">
 			<div class="modal-tabs flex-row! bg-transparent!">
 				<button type="button" id="toggleLeftColumnButton" class="btn secondary shrink-0" data-i18n-title="toggle_left_sidebar_visibility" data-i18n-aria-label="toggle_left_sidebar_visibility" aria-controls="leftColumn" aria-expanded="true" onclick="toggleLeftColumn()"><i data-lucide="panel-left"></i></button>
-				<button type="button" class="modal-tab active" data-tab="double-view" onclick="switchModalTabDoubleView('mainContainer', this)" data-i18n="panels.sheets_lyrics_title"></button>
-				<button type="button" class="modal-tab" data-tab="sheets" onclick="setDoubleViewSettingsVisible(false); switchModalTab('mainContainer', 'sheets', this)" data-i18n="panels.sheets_title"></button>
-				<button type="button" class="modal-tab" data-tab="text" onclick="setDoubleViewSettingsVisible(false); switchModalTab('mainContainer', 'text', this)" data-i18n="panels.lyrics_title"></button>
-				<div class="ml-auto flex flex-row">
-					<div id="doubleViewSettings">
+				<div class="flex flex-row ml-auto! mr-auto view-header-controls sheet-floating-controls static!">
+					<button type="button" class="modal-tab active" data-tab="double-view" onclick="switchModalTabDoubleView('mainContainer', this)" data-i18n="panels.sheets_lyrics_title"></button>
+					<button type="button" class="modal-tab" data-tab="sheets" onclick="setDoubleViewSettingsVisible(false); switchModalTab('mainContainer', 'sheets', this)" data-i18n="panels.sheets_title"></button>
+					<button type="button" class="modal-tab" data-tab="text" onclick="setDoubleViewSettingsVisible(false); switchModalTab('mainContainer', 'text', this)" data-i18n="panels.lyrics_title"></button>
+					<div id="doubleViewSettings" class="is-visible">
 						<button type="button" class="btn secondary" id="toggleDoubleViewLayoutButton" onclick="toggleDoubleViewLayout()"><i data-lucide="columns-2"></i></button>
-						<button type="button" class="btn secondary mr-3" id="swapDoubleViewOrderButton" onclick="toggleDoubleViewOrder()"><i data-lucide="arrow-left-right"></i></button>
+						<button type="button" class="btn secondary" id="swapDoubleViewOrderButton" onclick="toggleDoubleViewOrder()"><i data-lucide="arrow-left-right"></i></button>
 					</div>
-					<button type="button" id="toggleRightColumnButton" class="btn secondary shrink-0" data-i18n-title="toggle_right_sidebar_visibility" data-i18n-aria-label="toggle_right_sidebar_visibility" aria-controls="rightColumn" aria-expanded="true" onclick="toggleRightColumn()"><i data-lucide="panel-right"></i></button>
 				</div>
+				<button type="button" id="toggleRightColumnButton" class="btn secondary shrink-0" data-i18n-title="toggle_right_sidebar_visibility" data-i18n-aria-label="toggle_right_sidebar_visibility" aria-controls="rightColumn" aria-expanded="true" onclick="toggleRightColumn()"><i data-lucide="panel-right"></i></button>
 			</div>
 			<div class="flex flex-1 min-h-0" id="doubleViewController">
 				<div class="flex flex-col flex-1 min-h-0" id="mainContainer-tab-sheets">
-					<div class="view-body overflow-hidden!">
+					<div class="view-body overflow-hidden! pt-0!">
 						<div class="view-header-controls sheet-floating-controls hidden!">
 							<button class="btn small" data-action="zoom-reset" data-i18n-title="songs.zoom_fit" onclick="fitSheetToWidth();" aria-hidden="true" disabled><i data-lucide="maximize-2"></i></button>
 							<button class="btn small" data-action="zoom-out" data-i18n-title="common.zoom_out" onclick="zoomSheet(-0.1);"><i data-lucide="zoom-out"></i></button>
 							<button class="btn small" data-action="zoom-in" data-i18n-title="common.zoom_in" onclick="zoomSheet(0.1);"><i data-lucide="zoom-in"></i></button>
 						</div>
-						<div class="relative h-[calc(100%-1rem)] overflow-hidden rounded-xl m-1 panel-view" data-view="sheets">
+						<div class="relative h-[calc(100%-0.5rem)] overflow-hidden rounded-xl mb-2 panel-view" data-view="sheets">
 							<div id="sheetViewer" class="sheet-viewer cursor-grab active:cursor-grabbing absolute inset-0"></div>
 						</div>
 					</div>
 				</div>
 				<div class="flex flex-col flex-1 min-h-0" id="mainContainer-tab-text">
-					<div class="view-body">
+					<div class="view-body pt-0!">
 						<div class="view-header-controls sheet-floating-controls hidden!">
 							<button class="btn small" data-action="toggle-chords" data-chords-only onclick="toggleChords();"><i data-lucide="hash"></i></button>
 							<button class="btn small active" data-action="toggle-timestamps" data-i18n-title="songs.toggle_timestamps" onclick="toggleTimestamps();"><i data-lucide="clock"></i></button>
 							<button class="btn small active" data-action="toggle-scroll" onclick="toggleLyricScroll();"><i data-lucide="scroll-text"></i></button>
 						</div>
-						<div class="view-content rounded-l-xl m-1 pr-0.75" data-lyrics-grid data-scroll-fade></div>
+						<div class="view-content rounded-l-xl mr-1 mb-2 pr-1" data-lyrics-grid data-scroll-fade></div>
 					</div>
 				</div>
 			</div>

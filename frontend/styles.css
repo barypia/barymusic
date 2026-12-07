@@ -1372,8 +1372,8 @@ body.modal-active {
 
 .sheet-floating-controls {
 	position: absolute;
-	top: 0.75rem;
-	right: 0.5rem;
+	top: 0.25rem;
+	right: 0.25rem;
 	z-index: 10;
 	margin-left: 0;
 	padding: 0.25rem;
@@ -1386,10 +1386,23 @@ body.modal-active {
 }
 
 #mainContainer-tab-text {
+	--lyrics-font-size: 0.9rem;
 	--lyrics-sb-width: 10px;
 	--lyrics-sb-ease: cubic-bezier(0.22, 1, 0.36, 1);
 	--lyrics-sb-duration: 160ms;
 	transition: --lyrics-sb-width var(--lyrics-sb-duration) var(--lyrics-sb-ease);
+}
+#doubleViewController > [id^="mainContainer-tab-"] {
+	transition: opacity 180ms ease, transform 180ms ease;
+}
+#doubleViewController > .center-view-fade-out {
+	opacity: 0;
+	transform: translateY(4px);
+	pointer-events: none;
+}
+#doubleViewController > .center-view-fade-in {
+	opacity: 0;
+	transform: translateY(-4px);
 }
 #mainContainer-tab-text.lyrics-sb-collapsed {
 	--lyrics-sb-width: 0px;
@@ -1438,6 +1451,38 @@ body.modal-active {
 	border-width: 1px;
 	opacity: 1;
 	pointer-events: auto;
+}
+
+#doubleViewSettings {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 3px;
+	max-width: 0;
+	margin-left: -3px;
+	opacity: 0;
+	overflow: hidden;
+	pointer-events: none;
+	transition:
+		max-width 0.2s ease,
+		margin 0.2s ease,
+		opacity 0.15s ease;
+}
+
+#doubleViewSettings.is-visible {
+	max-width: 90px;
+	margin-left: 0;
+	opacity: 1;
+	pointer-events: auto;
+}
+
+#doubleViewSettings .btn {
+	flex-shrink: 0;
+	justify-content: flex-start;
+}
+
+#doubleViewSettings .btn:disabled {
+	opacity: 1;
 }
 
 .sheet-floating-controls button.btn {
@@ -1708,6 +1753,9 @@ body.modal-active {
 	background: rgba(var(--section-rgb), 0.16);
 	border-color: rgba(var(--section-rgb), 0.5);
 	box-shadow: 0 0 24px rgba(var(--section-rgb), 0.2), inset 0 0 0 1px rgba(var(--section-rgb), 0.15);
+}
+.lyric-card:last-child {
+	margin-bottom: 0;
 }
 
 .lyric-card--verse     { --section-color: #3b82f6;	--section-rgb: 59, 130, 246;  border: 2px solid rgba(59,130,246,0.25); }
@@ -2814,6 +2862,9 @@ html.no-animations *::after {
 @media (prefers-reduced-motion: reduce) {
 	.metadata-section__content,
 	.metadata-section__chevron {
+		transition: none;
+	}
+	#doubleViewController > [id^="mainContainer-tab-"] {
 		transition: none;
 	}
 }
