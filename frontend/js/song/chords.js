@@ -167,7 +167,8 @@ function transposeAllChords(semitones) {
         if (!el.hasAttribute('data-original')) {
             el.setAttribute('data-original', originalChord);
         }
-        el.textContent = transposeChord(originalChord, currentTranspose, preferFlats);
+        const transposed = transposeChord(originalChord, currentTranspose, preferFlats);
+        el.textContent = transposed.replace(/\/([A-GHa-gh][♯♭#b]?)(?=$)/, (_, bass) => `/${transposeChord(bass, currentTranspose, preferFlats)}`);
     });
 
     updateTransposeDisplay();
