@@ -428,8 +428,8 @@ const refreshPanelContent = {
         }
         
         const hasChords = currentSong?.lyrics?.some(l =>
-            l.hasChords || /\[[A-GHa-gh][♯♭#b]?(?:m|maj|dim|aug)?[0-9]*]/.test(l.text)
-        );
+			l.hasChords || parseChords(l.text || '').some(line => line.chords.length > 0)
+		);
         const hasTimestamps = currentSong?.lyrics?.some(l => l.timestamp !== undefined && l.timestamp !== null);
 
         setElementDisplay(viewBody.querySelector('.view-header-controls'), true);
