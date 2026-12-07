@@ -331,6 +331,11 @@
     "show_chords": "Pokaż akordy",
     "show_timestamps": "Pokaż znaczniki czasowe",
     "show_scrollbar": "Pokaż pasek przewijania",
+    "lyrics_zoom": "Przybliż",
+    "lyrics_zoom_state": "Przybliżenie",
+    "lyrics_zoom_increase": "Zwiększ tekst",
+    "lyrics_zoom_decrease": "Zmniejsz tekst",
+    "lyrics_zoom_reset": "Resetuj rozmiar tekstu",
     "set_sheets_position": "Ustaw pozycję nut",
     "remove_sheets_position": "Usuń pozycję nut",
     "set_timestamp": "Ustaw znacznik czasowy",
@@ -465,9 +470,10 @@
     "navigation": {
       "general": "Ogólne",
       "appearance": "Wygląd",
+      "lyrics_and_chords": "Tekst i akordy",
       "library": "Biblioteka",
       "account": "Konto",
-      "display": "Wyświetlanie",
+      "display": "Ekran odbiorcy",
       "about": "O aplikacji",
       "admin": "Ustawienia administratora"
     },

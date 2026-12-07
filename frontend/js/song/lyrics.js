@@ -11,6 +11,29 @@ function syncLyricsControlsWidth() {
     textView.style.setProperty('--lyrics-controls-width', `${controls.offsetWidth}px`);
 }
 
+function normalizedLyricsFontSize(value = settings.lyrics?.fontSize) {
+    const size = Number(value);
+    return Math.max(0.6, Math.min(2, Number.isFinite(size) ? size : 1));
+}
+
+let lyricsFontSize = Math.round(normalizedLyricsFontSize());
+
+function applyLyricsSettings(currentSettings = settings) {
+    const textView = document.getElementById('mainContainer-tab-text');
+    if (!textView) return;
+    lyricsFontSize = normalizedLyricsFontSize(currentSettings.lyrics?.fontSize);
+    textView.style.setProperty('--lyrics-font-size', lyricsFontSize);
+}
+
+function changeLyricsFontSize(delta) {
+    updateSettings(currentSettings => {
+        currentSettings.lyrics.fontSize = Math.round(Math.max(0.6, Math.min(2, normalizedLyricsFontSize() + delta)) * 10) / 10;
+    });
+}
+
+window.addEventListener('settingsChanged', event => applyLyricsSettings(event.detail));
+applyLyricsSettings();
+
 const lyricsControls = document.getElementById('mainContainer-tab-text')?.querySelector('.sheet-floating-controls');
 if (lyricsControls) {
     syncLyricsControlsWidth();
@@ -659,6 +682,34 @@ function _openLyricCardContextMenu(lyric, index, card, pos) {
 				}
 			}
 		},
+        {
+            icon: 'search',
+            label: i18n.t('songs.lyrics_zoom'),
+            disabled: !lyric.text?.trim(),
+            submenu: [
+                {
+                    icon: 'search',
+                    content: `${i18n.t('songs.lyrics_zoom_state')}: ${lyricsFontSize * 100}%`,
+                },
+                {
+                    icon: 'plus',
+                    label: i18n.t('songs.lyrics_zoom_increase'),
+                    disabled: lyricsFontSize >= 2,
+                    action: () => changeLyricsFontSize(0.1)
+                },
+                {
+                    icon: 'minus',
+                    label: i18n.t('songs.lyrics_zoom_decrease'),
+                    disabled: lyricsFontSize <= 0.6,
+                    action: () => changeLyricsFontSize(-0.1)
+                },
+                {
+                    icon: 'rotate-ccw',
+                    label: i18n.t('songs.lyrics_zoom_reset'),
+                    action: () => changeLyricsFontSize(1 - lyricsFontSize)
+                }
+            ]
+        },
 		{ separator: true },
 		{
 			icon: 'anchor',

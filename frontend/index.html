@@ -639,7 +639,7 @@
 					<button type="button" class="btn-close" data-modal-dismiss data-i18n-aria-label="common.close"><i data-lucide="x"></i></button>
 				</div>
 				<div id="settingsSidebar">
-					<div class="modal-tabs flex-col!" id="settingsTabs">
+					<div class="modal-tabs flex-col! gap-0!" id="settingsTabs">
 						<button type="button" class="modal-tab view-selector-tab active border-0!" data-tab="general" onclick="switchModalTab('settings', 'general', this)">
 							<i data-lucide="settings-2"></i>
 							<p data-i18n="settings.navigation.general"></p>
@@ -649,6 +649,10 @@
 							<p data-i18n="settings.navigation.appearance"></p>
 						</button>
 						<div class="settings-tabs-divider" role="separator" aria-orientation="horizontal"></div>
+						<button type="button" class="modal-tab view-selector-tab" data-tab="lyrics_and_chords" onclick="switchModalTab('settings', 'lyrics_and_chords', this)">
+							<i data-lucide="type"></i>
+							<p data-i18n="settings.navigation.lyrics_and_chords"></p>
+						</button>
 						<button type="button" class="modal-tab view-selector-tab" data-tab="library" onclick="switchModalTab('settings', 'library', this); initializeTransferSettings()">
 							<i data-lucide="library"></i>
 							<p data-i18n="settings.navigation.library"></p>
@@ -657,8 +661,9 @@
 							<i data-lucide="user-round"></i>
 							<p data-i18n="settings.navigation.account"></p>
 						</button>
+						<div class="settings-tabs-divider" role="separator" aria-orientation="horizontal"></div>
 						<button type="button" class="modal-tab view-selector-tab" data-tab="display-settings" onclick="switchModalTab('settings', 'display-settings', this)">
-							<i data-lucide="monitor-play"></i>
+							<i data-lucide="monitor"></i>
 							<p data-i18n="settings.navigation.display"></p>
 						</button>
 						<div class="settings-tabs-divider" role="separator" aria-orientation="horizontal"></div>
@@ -739,6 +744,23 @@
 									</div>
 									<div class="toggle off" role="switch" id="animationsToggle" data-setting="reduceAnimations" aria-checked="false" tabindex="0">
 										<div class="toggle-thumb"></div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div id="settings-tab-lyrics_and_chords" class="flex flex-col gap-2">
+							<div class="list-group">
+								<span class="list-group__title" data-i18n="songs.tab_lyrics"></span>
+								<div class="list-item">
+									<div class="list-item__text">
+										<span class="list-item__title" data-i18n="songs.lyrics_zoom_state"></span>
+									</div>
+									<div class="flex flex-col items-center gap-3">
+										<div class="slider-with-default">
+											<input type="range" id="lyricsZoomSlider" data-setting="lyrics.fontSize" data-setting-type="number" data-setting-mode="draft" data-setting-output="lyricsZoomValue" min="0.6" max="2" value="1" step="0.1">
+											<span class="slider-default-marker" style="--default-position: 31%" aria-hidden="true"></span>
+										</div>
+										<span class="list-item__desc mt-1.5" id="lyricsZoomValue">100%</span>
 									</div>
 								</div>
 							</div>

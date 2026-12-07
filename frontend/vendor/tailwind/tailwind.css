@@ -2065,12 +2065,7 @@ body.modal-active {
   min-height: 0;
 }
 .settings-tabs-divider {
-  height: 1px;
-  margin: 0.375rem 0.5rem;
-  background: var(--text-secondary);
-  @supports (color: color-mix(in lab, red, red)) {
-    background: color-mix(in srgb, var(--text-secondary) 20%, transparent);
-  }
+  height: 12px;
 }
 @property --scroll-fade-top {
   syntax: '<color>';
@@ -2146,7 +2141,7 @@ body.modal-active {
   }
   #settingsTabs {
     flex-direction: column;
-    flex: 0 0 180px;
+    flex: 0 0 200px;
     padding-top: 0.5rem;
   }
   #settingsTabs .modal-tab[data-tab="admin"] {
@@ -2808,7 +2803,7 @@ body.modal-active {
   gap: 6px;
   margin-bottom: 4px;
   width: 100%;
-  font-size: 20px;
+  font-size: calc(var(--lyrics-font-size) * 1.25rem);
 }
 .lyric-label > span:nth-child(2) {
   flex-shrink: 0;
@@ -2823,7 +2818,7 @@ body.modal-active {
 .lyric-text {
   user-select: text;
   color: var(--text-primary);
-  font-size: 0.9rem;
+  font-size: calc(var(--lyrics-font-size) * 0.9rem);
   line-height: 1.6;
   margin-top: 8px;
   display: block;
@@ -2834,7 +2829,7 @@ body.modal-active {
   margin: 0.5em 0;
 }
 .timestamp {
-  font-size: 0.75rem;
+  font-size: calc(var(--lyrics-font-size) * 0.75rem);
   color: var(--text-secondary);
   padding: 3px 10px;
   background: rgba(255,255,255,0.05);
@@ -2857,7 +2852,7 @@ body.modal-active {
   align-items: center;
   background: rgba(255,255,255,0.1);
   padding: 2px 8px;
-  font-size: 0.75rem;
+  font-size: calc(var(--lyrics-font-size) * 0.75rem);
 }
 .card-clear-btn {
   background: rgba(239,68,68,0.15);
@@ -2885,6 +2880,7 @@ body.modal-active {
 }
 .lyrics-with-chords {
   font-family: 'Google Sans Code', 'Roboto Mono', monospace;
+  font-size: calc(var(--lyrics-font-size) * 1rem);
   word-break: break-word;
   overflow-wrap: break-word;
 }
@@ -2917,7 +2913,7 @@ body.modal-active {
 }
 .chord-chunk-text {
   color: var(--text-primary);
-  font-size: 0.9rem;
+  font-size: calc(var(--lyrics-font-size) * 0.9rem);
   user-select: text;
   line-height: 1.4;
 }

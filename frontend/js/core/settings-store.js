@@ -18,6 +18,9 @@
 			'left-closed': false,
 			'right-closed': false,
 		},
+		lyrics: {
+			fontSize: 1,
+		},
 		display: {
 			fontFamily: 'Noto Sans',
 			fontWeight: '400',

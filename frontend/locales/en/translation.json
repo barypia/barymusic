@@ -330,6 +330,11 @@
     "show_chords": "Show chords",
     "show_timestamps": "Show timestamps",
     "show_scrollbar": "Show scrollbar",
+    "lyrics_zoom": "Zoom",
+    "lyrics_zoom_state": "Zoom",
+    "lyrics_zoom_increase": "Increase text",
+    "lyrics_zoom_decrease": "Decrease text",
+    "lyrics_zoom_reset": "Reset text zoom",
     "set_sheets_position": "Set sheet music position",
     "remove_sheets_position": "Remove sheet music position",
     "set_timestamp": "Set timestamp",
@@ -466,9 +471,10 @@
     "navigation": {
       "general": "General",
       "appearance": "Appearance",
+      "lyrics_and_chords": "Lyrics and chords",
       "library": "Library",
       "account": "Account",
-      "display": "Display",
+      "display": "Receiver`s screen",
       "about": "About",
       "admin": "Administrator settings"
     },
