@@ -689,7 +689,7 @@ function _openLyricCardContextMenu(lyric, index, card, pos) {
             submenu: [
                 {
                     icon: 'search',
-                    content: `${i18n.t('songs.lyrics_zoom_state')}: ${lyricsFontSize * 100}%`,
+                    content: `${i18n.t('songs.lyrics_zoom_state')}: ${Math.round(lyricsFontSize * 100)}%`,
                 },
                 {
                     icon: 'plus',
