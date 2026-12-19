@@ -80,10 +80,11 @@ function register() {
 		if (!response.ok) throw new Error(i18n.t('auth.registration_error'));
 		return response.json();
 	})
-	.then(() => {
+	.then(data => {
 		showToast('success', i18n.t('auth.registration_success'));
-		closeAllModals();
-		login(username, password);
+		const isFirstAdmin = data.isFirstAdmin === true;
+		if (!isFirstAdmin) closeAllModals();
+		login(username, password, isFirstAdmin);
 	})
 	.catch(error => {
 		document.getElementById('registerInfo').className = 'error';
@@ -96,7 +97,7 @@ function register() {
 	});
 }
 
-function login(reg_username, reg_password) {
+function login(reg_username, reg_password, isFirstAdminRegistration = false) {
 	const username = reg_username || document.getElementById('loginName').value;
 	const password = reg_password || document.getElementById('loginPassword').value;
 
@@ -118,14 +119,19 @@ function login(reg_username, reg_password) {
 		currentIsAdmin = data.isAdmin === true;
 		currentCanAddSongs = data.canAddSongs === true || data.isAdmin === true;
 		showToast('success', i18n.t('auth.login_success'));
-		closeAllModals();
-		updateLoginStuff(true);
+		if (!isFirstAdminRegistration) closeAllModals();
+		updateLoginStuff(true, isFirstAdminRegistration);
+		if (isFirstAdminRegistration) {
+			startFirstAdminSongHint();
+			enterLibraryMode();
+		}
 		// Ponownie pobierz utwory po logowaniu (uwzględnią prywatne utwory)
 		loadJson();
 	})
 	.catch(error => {
-		document.getElementById('loginInfo').className = 'error';
-		document.getElementById('loginInfo').textContent = i18n.t('auth.login_error');
+		const info = document.getElementById(isFirstAdminRegistration ? 'registerInfo' : 'loginInfo');
+		info.className = 'error';
+		info.textContent = i18n.t('auth.login_error');
 	})
 	.finally(() => {
 		setTimeout(() => {

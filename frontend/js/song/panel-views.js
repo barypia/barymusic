@@ -712,8 +712,12 @@ const refreshPanelContent = {
         viewBody.querySelector('[data-songlist-search]').oninput = () => refreshPanelContent['songlist']();
 
         const addBtn = viewHeader.querySelector('[data-action="add-song"]');
-        addBtn.onclick = () => openAddSongModal();
+        addBtn.onclick = () => {
+            dismissFirstAdminSongHint();
+            openAddSongModal();
+        };
         updateAddSongButtonVisibility(addBtn);
+        showFirstAdminSongHintIfPending(addBtn);
 
         setupScrollFade(viewBody, viewContent);
 

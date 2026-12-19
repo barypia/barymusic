@@ -2489,12 +2489,13 @@ app.post('/api/auth/register', authLimiter, async (req, res) => {
 			}
 
 			db.get('SELECT isAdmin FROM users WHERE username = ?', [username], (adminError, user) => {
-				if (!adminError && user?.isAdmin === 1) {
+				const isFirstAdmin = !adminError && user?.isAdmin === 1;
+				if (isFirstAdmin) {
 					const admins = [...new Set([...config.admins, username])];
 					updateEnvFile({ ADMINS: admins.join(',') });
 					config.admins = admins;
 				}
-				res.status(201).json({ message: 'Utworzono użytkownika' });
+				res.status(201).json({ message: 'Utworzono użytkownika', isFirstAdmin });
 			});
 		});
 	} catch (error) {

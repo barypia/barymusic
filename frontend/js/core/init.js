@@ -171,6 +171,7 @@ async function loadApplicationScripts() {
         'js/core/songs-fetch.js',
         'js/core/components.js',
         'js/core/context-menu.js',
+        'js/core/onboarding.js',
         'js/song/panel-views.js',
         'js/output/output.js',
         'js/core/settings.js',

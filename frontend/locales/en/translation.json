@@ -38,6 +38,10 @@
     "registration_error": "Registration error",
     "initial_admin_prompt": "Create the first administrator account."
   },
+  "onboarding": {
+    "add_song_hint": "Click + to add your first song.",
+    "dismiss_hint": "Got it"
+  },
   "transfer": {
     "title": "Import and export",
     "settings_description": "Move songs and setlists between applications.",

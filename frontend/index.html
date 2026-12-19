@@ -458,6 +458,10 @@
 					<span class="view-title"></span>
 					<div class="view-header-controls">
 						<button class="btn small" data-action="add-song" data-i18n-title="common.add" aria-expanded="false"><i data-lucide="plus"></i></button>
+						<div id="firstAdminSongHint" class="first-admin-song-hint hidden">
+							<span id="firstAdminSongHintText" data-i18n="onboarding.add_song_hint" aria-live="polite"></span>
+							<button type="button" class="btn secondary" onclick="dismissFirstAdminSongHint()" data-i18n="onboarding.dismiss_hint"></button>
+						</div>
 						<button class="btn small" data-action="filter-category" data-i18n-title="songs.filter_categories" aria-expanded="false"><i data-lucide="filter"></i></button>
 						<button class="btn small" data-action="search-songs" data-i18n-title="songs.search_title" aria-expanded="false"><i data-lucide="search"></i></button>
 					</div>
