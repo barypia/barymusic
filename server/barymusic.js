@@ -1783,23 +1783,21 @@ wss.on('connection', async (ws, req) => {
 						lyricIndex: input.lyricIndex
 					};
 
-					if (song.isPublic === 0) {
-						const { lyrics, lyricsRaw } = parseLyricsFromDb(song.lyrics);
-						msgObj.songData = {
-							id: input.songId,
-							title: song.title,
-							tags: parseTagsFromDb(song.type),
-							bpm: song.bpm,
-							key: song.key,
-							timeSignature: song.timeSignature,
-							year: song.year,
-							metadata: songMetadataFromDb(song.metadata),
-							lyrics,
-							lyricsRaw,
-							files: { audio: song.filesAudio === 1, sheets: song.filesSheets || null },
-							isPublic: false,
-						};
-					}
+					const { lyrics, lyricsRaw } = parseLyricsFromDb(song.lyrics);
+					msgObj.songData = {
+						id: input.songId,
+						title: song.title,
+						tags: parseTagsFromDb(song.type),
+						bpm: song.bpm,
+						key: song.key,
+						timeSignature: song.timeSignature,
+						year: song.year,
+						metadata: songMetadataFromDb(song.metadata),
+						lyrics,
+						lyricsRaw,
+						files: { audio: song.filesAudio === 1, sheets: song.filesSheets || null },
+						isPublic: song.isPublic === 1,
+					};
 
 					const lyricMessage = JSON.stringify(msgObj);
 					lyricChannel.clients.forEach(client => {
