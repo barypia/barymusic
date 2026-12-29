@@ -71,7 +71,8 @@ function applyDisplaySettings(displaySettings) {
 
 function stripChords(text) {
     if (!text) return '';
-    return text.replace(/\[([A-GHa-gh][♯♭]?(?:m|maj|dim|aug|sus|add)?[0-9]*)\]/g, '');
+    const chordRegex = /\[[A-Ha-h][♯♭#b]?(?:maj|min|dim|aug|sus|add|omit|no|m|M|[0-9]|[♯♭#b+\-°øΔ^(),]|\/(?=[0-9]))*(?:\/[A-Ha-h][♯♭#b]?)?]/g;
+    return text.replace(chordRegex, '');
 }
 
 function updateDisplay(content, repeat) {
