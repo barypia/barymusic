@@ -1,7 +1,7 @@
 <div align="center">
 
   <div style="display: flex; align-items: center; justify-content: center;">
-    <img src="img/barymusic.svg" style="height: 128px; width: 128px;">
+    <img src="img/barymusic-animated.svg" alt="Animated BaryMusic logo" style="height: 128px; width: 128px;">
   </div>
   <h1>BaryMusic</h1>
   <p>
@@ -10,7 +10,7 @@
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-green"></a>
     <img src="https://img.shields.io/badge/version-1.1-blue">
   </p>
-  <p align="center">Web app for managing songs, organizing setlists, and displaying live lyrics on external screens through a built-in channel system.</p>
+  <p><b>Manage your sheet music, chords, lyrics, and setlists - with live lyrics display on external screens.</b></p>
   <p>
     <a href="#features">Features</a> ·
     <a href="https://github.com/barypia/barymusic/releases">Windows</a> ·
@@ -19,24 +19,36 @@
   </p>
 </div>
 
+<p align="center">
+  <img src="img/demo.webp" alt="BaryMusic in action: the operator picks lyrics sections and they appear on the audience screen">
+</p>
+
 ---
-## Screenshots
-| Main interface (example for church use)| Connect screen |
-| --- | --- |
-| ![Main interface](img/main_ui.png) | ![Connect screen](img/connect.png) |
-| Display settings | Output view |
-| ![Display settings](img/display_settings.png) | ![Output view](img/output.png) |
-| Setlist and queue | Lyrics editor |
-| ![Setlist and queue](img/setlist.png) | ![Lyrics editor](img/lyrics_editor.png) |
----
+## About
+BaryMusic keeps your band's songs in one place. Follow sheet music and chords on your own device while the lyrics appear on a TV or projector. 
+
+BaryMusic runs on your own computer or server, so your library stays with you. Use the portable Windows version or Docker. For bands, choirs, ensembles, music teachers and solo performers.
+
 ## Features
+- Sheet music, lyrics and chords with transposition
+- Live lyrics on external displays through built-in channels
+- Setlists and a queue for running a performance
+- MP3 recordings with lyrics sections timed to them
+- Import and export in .BARYMUSIC, OpenLyrics and ChordPro formats
+
+<details>
+<summary><b>All features</b></summary>
+
 ### Songs
 - Add songs to the library easily
 - Powerful search and filtering for your song library
 - Add lyrics with sections and repeats
 - Insert chords directly into lyrics
 - Upload your own sheet music, with support for SVG files and raster formats
+- Transpose chords on the fly
+- Attach MP3 recordings and time lyrics sections to them
 - Set a sheet position for each lyrics section
+- Import and export songs as ChordPro, OpenLyrics or .BARYMUSIC files
 ### Setlists
 - Organize songs into setlists for live performances
 - Group songs and text sections inside setlists
@@ -53,8 +65,18 @@
 - Support multiple users with individual accounts
 - Keep songs and setlists public or private
 - Control who can add or manage content
+
+</details>
+
 ---
-## Get started
+## Screenshots
+| Sheet music, chords and lyrics | Audience screen |
+| --- | --- |
+| ![Main interface with sheet music and chords](img/main_ui.png) | ![Lyrics on the audience screen](img/output.png) |
+| Setlist and queue | Lyrics editor |
+| ![Setlist and queue](img/setlist.png) | ![Lyrics editor](img/lyrics_editor.png) |
+---
+## Installation
 ### Windows
 
 Download the `BaryMusic-1.1-windows-x64.zip` file from the [latest release](https://github.com/barypia/barymusic/releases/tag/v1.1), unpack it, then double-click `Start BaryMusic`.

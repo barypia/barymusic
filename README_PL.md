@@ -1,7 +1,7 @@
 <div align="center">
 
   <div style="display: flex; align-items: center; justify-content: center;">
-    <img src="img/barymusic.svg" style="height: 128px; width: 128px;">
+    <img src="img/barymusic-animated.svg" alt="Animated BaryMusic logo" style="height: 128px; width: 128px;">
   </div>
   <h1>BaryMusic</h1>
   <p>
@@ -10,33 +10,45 @@
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-green"></a>
     <img src="https://img.shields.io/badge/version-1.1-blue">
   </p>
-  <p align="center">Aplikacja webowa do zarządzania utworami, układania setlist i wyświetlania tekstów na zewnętrznych ekranach w czasie rzeczywistym za pomocą wbudowanego systemu kanałów.</p>
+  <p><b>Zarządzaj nutami, akordami, tekstami i setlistami - z wyświetlaniem tekstu na żywo na zewnętrznych ekranach.</b></p>
   <p>
-    <a href="#features">Features</a> ·
+    <a href="#funkcje">Funkcje</a> ·
     <a href="https://github.com/barypia/barymusic/releases">Windows</a> ·
     <a href="https://hub.docker.com/repository/docker/barypia/barymusic/general">Docker</a> ·
-    <a href="README_PL.md">Polski</a>
+    <a href="README.md">English</a>
   </p>
 </div>
 
+<p align="center">
+  <img src="img/demo.webp" alt="BaryMusic w działaniu: prowadzący wybiera sekcje tekstu, które pojawiają się na ekranie publiczności">
+</p>
+
 ---
-## Zrzuty ekranu
-| Główny interfejs (przykład użycia w kościele)| Ekran łączenia |
-| --- | --- |
-| ![Główny interfejs](img/main_ui.png) | ![Ekran łączenia](img/connect.png) |
-| Ustawienia wyświetlania | Widok odbiorcy |
-| ![Ustawienia wyświetlania](img/display_settings.png) | ![Widok odbiorcy](img/output.png) |
-| Setlista i kolejka | Edytor tekstu |
-| ![Setlista i kolejka](img/setlist.png) | ![Edytor tekstu](img/lyrics_editor.png) |
----
+## O aplikacji
+BaryMusic trzyma utwory Twojego zespołu w jednym miejscu. Nuty i akordy masz na swoim urządzeniu, a tekst wyświetla się na telewizorze lub projektorze.
+
+BaryMusic działa na Twoim komputerze lub serwerze, więc biblioteka zostaje u Ciebie. Możesz użyć przenośnej wersji na Windows albo Dockera. Dla zespołów, chórów, orkiestr, nauczycieli muzyki i solistów.
+
 ## Funkcje
+- Nuty, tekst i akordy z transpozycją
+- Tekst na żywo na zewnętrznych ekranach przez wbudowane kanały
+- Setlisty i kolejka do prowadzenia występu
+- Nagrania MP3 z sekcjami tekstu przypisanymi w czasie
+- Import i eksport w formatach .BARYMUSIC, OpenLyrics oraz ChordPro 
+
+<details>
+<summary><b>Wszystkie funkcje</b></summary>
+
 ### Utwory
 - Łatwe dodawanie utworów do biblioteki
 - Rozbudowane wyszukiwanie i filtrowanie biblioteki utworów
 - Dodawanie tekstów z sekcjami i powtórzeniami
 - Wstawianie akordów bezpośrednio do tekstu
 - Przesyłanie własnych nut z obsługą SVG i rastrowych formatów
+- Transpozycja akordów w locie
+- Dołączanie nagrań MP3 i przypisywanie do nich sekcji tekstu w czasie
 - Ustawianie pozycji nut dla każdej sekcji tekstu
+- Import i eksport utworów w formatach ChordPro, OpenLyrics i BaryMusic
 ### Setlisty
 - Układanie utworów w setlisty do występów na żywo
 - Grupowanie utworów i sekcji tekstowych w setlistach
@@ -53,8 +65,18 @@
 - Obsługa wielu użytkowników z indywidualnymi kontami
 - Ustawianie utworów i setlist jako publiczne lub prywatne
 - Kontrola tego, kto może dodawać lub zarządzać treścią
+
+</details>
+
 ---
-## Get started
+## Zrzuty ekranu
+| Nuty, akordy i tekst | Ekran publiczności |
+| --- | --- |
+| ![Główny interfejs z nutami i akordami](img/main_ui.png) | ![Tekst na ekranie publiczności](img/output.png) |
+| Setlista i kolejka | Edytor tekstu |
+| ![Setlista i kolejka](img/setlist.png) | ![Edytor tekstu](img/lyrics_editor.png) |
+---
+## Instalacja
 ### Windows
 
 Pobierz plik `BaryMusic-1.1-windows-x64.zip` z [najnowszego wydania](https://github.com/barypia/barymusic/releases/tag/v1.1), rozpakuj, a następnie kliknij dwukrotnie `Start BaryMusic.bat`.  
