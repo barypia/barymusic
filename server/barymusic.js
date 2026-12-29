@@ -3032,7 +3032,7 @@ app.get('/api/files/audio/:id', requireAuthenticated, (req, res) => {
 	const filePath = path.resolve(audioDir, req.params.id + '.mp3');
 	if (!filePath.startsWith(path.resolve(audioDir) + path.sep)) return res.status(400).json({ error: 'Nieprawidłowa ścieżka' });
 	if (!fs.existsSync(filePath)) return res.status(404).json({ error: 'Nie znaleziono pliku audio' });
-	authorizeSongFileAccess(req, res, () => res.sendFile(filePath, { cacheControl: false }));
+	authorizeSongFileAccess(req, res, () => res.sendFile(req.params.id + '.mp3', { root: audioDir, cacheControl: false }));
 });
 
 app.get('/api/files/notes/:id', requireAuthenticated, (req, res) => {
@@ -3044,7 +3044,7 @@ app.get('/api/files/notes/:id', requireAuthenticated, (req, res) => {
 		if (found.ext === '.svg') {
 			res.setHeader('Content-Disposition', 'attachment');
 		}
-		res.sendFile(found.filePath, { cacheControl: false });
+		res.sendFile(path.basename(found.filePath), { root: notesDir, cacheControl: false });
 	});
 });
 
