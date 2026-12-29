@@ -353,6 +353,7 @@ function navigateToSetlistItem(index) {
 function handleExternalWsMessage(data) {
     switch (data.type) {
         case 'setlist_select':
+            if (document.body.classList.contains('output-view')) break;
             if (!activeSetlist || activeSetlist.id !== data.setlistId) {
                 fetchAndActivateSetlist(data.setlistId, () => {
                     activeSetlistIndex = data.itemIndex;
