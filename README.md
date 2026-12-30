@@ -5,10 +5,10 @@
   </div>
   <h1>BaryMusic</h1>
   <p>
-    <a href="#windows"><img src="https://img.shields.io/badge/windows-portable-0078D6?logo=windows&logoColor=white"></a>
-    <a href="#docker"><img src="https://img.shields.io/badge/docker-image-2496ED?logo=docker&logoColor=white"></a>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-green"></a>
-    <img src="https://img.shields.io/badge/version-1.1-blue">
+    <a href="#windows"><img alt="Windows: portable" src="https://img.shields.io/badge/windows-portable-0078D6?logo=windows&logoColor=white"></a>
+    <a href="#docker"><img alt="Docker: image" src="https://img.shields.io/badge/docker-image-2496ED?logo=docker&logoColor=white"></a>
+    <a href="LICENSE"><img alt="License: GPL-3.0-or-later" src="https://img.shields.io/badge/license-GPL--3.0--or--later-green"></a>
+    <img alt="Version: 1.1" src="https://img.shields.io/badge/version-1.1-blue">
   </p>
   <p><b>Manage your sheet music, chords, lyrics, and setlists - with live lyrics display on external screens.</b></p>
   <p>
@@ -37,34 +37,32 @@ BaryMusic runs on your own computer or server, so your library stays with you. U
 - Import and export in .BARYMUSIC, OpenLyrics and ChordPro formats
 
 <details>
-<summary><b>All features</b></summary>
+<summary><b>More features</b></summary>
 
 ### Songs
-- Add songs to the library easily
-- Powerful search and filtering for your song library
-- Add lyrics with sections and repeats
-- Insert chords directly into lyrics
-- Upload your own sheet music, with support for SVG files and raster formats
-- Transpose chords on the fly
-- Attach MP3 recordings and time lyrics sections to them
-- Set a sheet position for each lyrics section
-- Import and export songs as ChordPro, OpenLyrics or .BARYMUSIC files
+- Search, plus filters by visibility, uploader and metadata
+- Lyrics split into sections such as verse, chorus and bridge, with support for repeats
+- Chords written inline in the lyrics, for example `[Am]`
+- Sheet music as SVG or raster image
+- A sheet music position saved for each lyrics section
+- Visual and JSON lyrics editors
+
 ### Setlists
-- Organize songs into setlists for live performances
-- Group songs and text sections inside setlists
-- Reorder items and build a running sequence for live use
-### Channels
-- Show lyrics on external screens in real time
-- Connect presenters and viewers through a built-in channel system
-- Sync display settings across connected devices
+- Songs and text items, such as a break, arranged in groups
+- Drag-and-drop reordering
+- Visual and JSON setlist editors
+
+### Audience screen
+- Customization of font, text and background colors, alignment and margins
+- Display settings synced across connected devices
+
+### Users and administration
+- Individual accounts with public or private songs and setlists
+- Admin control over registration and over who can add songs
+- Full backup of users, library, settings and media
+
 ### Interface
-- Easy-to-use interface designed for live work
-- Fast navigation between songs, setlists and queue
-- Use both a visual editor and a JSON editor for lyrics and setlists
-### Multi-user support
-- Support multiple users with individual accounts
-- Keep songs and setlists public or private
-- Control who can add or manage content
+- English and Polish
 
 </details>
 
@@ -79,7 +77,7 @@ BaryMusic runs on your own computer or server, so your library stays with you. U
 ## Installation
 ### Windows
 
-Download the `BaryMusic-1.1-windows-x64.zip` file from the [latest release](https://github.com/barypia/barymusic/releases/tag/v1.1), unpack it, then double-click `Start BaryMusic`.
+Download the `BaryMusic-1.1-windows-x64.zip` file from the [latest release](https://github.com/barypia/barymusic/releases/tag/v1.1), unpack it, then double-click `Start BaryMusic.bat`.
 
 Windows releases are built from this repository and published together with an SHA-256 checksum.
 
@@ -186,10 +184,12 @@ Requirements: **Docker, Git, Node.js 22 or newer**
 node scripts/build-docker.js --tag barymusic:local .
 ```
 
-The wrapper generates the build metadata and passes only the commit hash and dirty state to Docker; This command builds locally and does not publish the image.
+The wrapper generates the build metadata and passes only the commit hash and dirty state to Docker; this command builds locally and does not publish the image.
 
 ---
  
 ### License
  
-This project is licensed under **GPL-3.0**. See the [`LICENSE`](https://github.com/barypia/barymusic/blob/main/LICENSE) file for details.
+This project is licensed under **GPL-3.0-or-later**. See the [`LICENSE`](https://github.com/barypia/barymusic/blob/main/LICENSE) file for details.
+
+Songs shown in the screenshots and animation come from [The Public Domain Song Anthology](https://doi.org/10.32881/book2) (CC0 1.0).

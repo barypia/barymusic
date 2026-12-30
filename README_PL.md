@@ -5,10 +5,10 @@
   </div>
   <h1>BaryMusic</h1>
   <p>
-    <a href="#windows"><img src="https://img.shields.io/badge/windows-portable-0078D6?logo=windows&logoColor=white"></a>
-    <a href="#docker"><img src="https://img.shields.io/badge/docker-image-2496ED?logo=docker&logoColor=white"></a>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-green"></a>
-    <img src="https://img.shields.io/badge/version-1.1-blue">
+    <a href="#windows"><img alt="Windows: portable" src="https://img.shields.io/badge/windows-portable-0078D6?logo=windows&logoColor=white"></a>
+    <a href="#docker"><img alt="Docker: obraz" src="https://img.shields.io/badge/docker-image-2496ED?logo=docker&logoColor=white"></a>
+    <a href="LICENSE"><img alt="Licencja: GPL-3.0-or-later" src="https://img.shields.io/badge/license-GPL--3.0--or--later-green"></a>
+    <img alt="Wersja: 1.1" src="https://img.shields.io/badge/version-1.1-blue">
   </p>
   <p><b>Zarządzaj nutami, akordami, tekstami i setlistami - z wyświetlaniem tekstu na żywo na zewnętrznych ekranach.</b></p>
   <p>
@@ -37,34 +37,32 @@ BaryMusic działa na Twoim komputerze lub serwerze, więc biblioteka zostaje u C
 - Import i eksport w formatach .BARYMUSIC, OpenLyrics oraz ChordPro 
 
 <details>
-<summary><b>Wszystkie funkcje</b></summary>
+<summary><b>Więcej funkcji</b></summary>
 
 ### Utwory
-- Łatwe dodawanie utworów do biblioteki
-- Rozbudowane wyszukiwanie i filtrowanie biblioteki utworów
-- Dodawanie tekstów z sekcjami i powtórzeniami
-- Wstawianie akordów bezpośrednio do tekstu
-- Przesyłanie własnych nut z obsługą SVG i rastrowych formatów
-- Transpozycja akordów w locie
-- Dołączanie nagrań MP3 i przypisywanie do nich sekcji tekstu w czasie
-- Ustawianie pozycji nut dla każdej sekcji tekstu
-- Import i eksport utworów w formatach ChordPro, OpenLyrics i BaryMusic
+- Wyszukiwarka oraz filtry po widoczności, osobie dodającej oraz metadanych
+- Tekst podzielony na sekcje, np. zwrotkę, refren i mostek, ze wsparciem dla powtórzeń
+- Akordy wpisywane bezpośrednio w tekst, np. `[Am]`
+- Nuty jako SVG lub obraz rastrowy
+- Pozycja nut zapisana dla każdej sekcji tekstu
+- Wizualny i JSON-owy edytor tekstu
+
 ### Setlisty
-- Układanie utworów w setlisty do występów na żywo
-- Grupowanie utworów i sekcji tekstowych w setlistach
-- Zmienianie kolejności pozycji i budowanie kolejności do użycia na żywo
-### Kanały
-- Wyświetlanie tekstów na zewnętrznych ekranach w czasie rzeczywistym
-- Łączenie prowadzących i odbiorców przez wbudowany system kanałów
+- Utwory i wstawki tekstowe, np. przerwa, ułożone w grupy
+- Zmiana kolejności przeciąganiem
+- Wizualny i JSON-owy edytor setlist
+
+### Ekran odbiorcy
+- Dostosowywanie czcionki, koloru tekstu i tła, wyrównania oraz marginesów
 - Synchronizacja ustawień wyświetlania między połączonymi urządzeniami
+
+### Użytkownicy i administracja
+- Indywidualne konta oraz publiczne lub prywatne utwory i setlisty
+- Administrator decyduje o rejestracji i o tym, kto może dodawać utwory
+- Pełna kopia zapasowa użytkowników, biblioteki, ustawień i multimediów
+
 ### Interfejs
-- Łatwy w obsłudze interfejs zaprojektowany do pracy na żywo
-- Szybka nawigacja między utworami, setlistami i kolejką
-- Edycja tekstów i setlist zarówno w edytorze wizualnym, jak i JSON-owym
-### Obsługa wielu użytkowników
-- Obsługa wielu użytkowników z indywidualnymi kontami
-- Ustawianie utworów i setlist jako publiczne lub prywatne
-- Kontrola tego, kto może dodawać lub zarządzać treścią
+- Język polski i angielski
 
 </details>
 
@@ -186,10 +184,12 @@ Wymagania: **Docker, Git, Node.js 22 lub nowszy**
 node scripts/build-docker.js --tag barymusic:local .
 ```
 
-Wrapper generuje metadane buildu i przekazuje do Dockera tylko hash commitu oraz stan dirty; To polecenie buduje obraz lokalnie i niczego nie publikuje.
+Wrapper generuje metadane buildu i przekazuje do Dockera tylko hash commitu oraz stan dirty; to polecenie buduje obraz lokalnie i niczego nie publikuje.
 
 ---
  
 ### Licencja
  
 Ten projekt jest udostępniony na licencji **GPL-3.0-or-later**. Szczegóły znajdziesz w pliku [`LICENSE`](https://github.com/barypia/barymusic/blob/main/LICENSE).
+
+Utwory widoczne na zrzutach ekranu i w animacji pochodzą ze zbioru [The Public Domain Song Anthology](https://doi.org/10.32881/book2) (CC0 1.0).
